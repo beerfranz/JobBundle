@@ -2,8 +2,14 @@ api_platform:
     resources:
         '%beerfranz_job.entity_class%':
             operations:
-                ApiPlatform\Metadata\Get: ~
-                ApiPlatform\Metadata\GetCollection: ~
+                ApiPlatform\Metadata\Get:
+                    provider: '%beerfranz_job.api_platform.job.state_provider%'
+                    processor: '%beerfranz_job.api_platform.job.state_processor%'
+                    output: Beerfranz\JobBundle\Dto\JobOutput
+                ApiPlatform\Metadata\GetCollection:
+                    provider: '%beerfranz_job.api_platform.job.state_provider%'
+                    processor: '%beerfranz_job.api_platform.job.state_processor%'
+                    output: Beerfranz\JobBundle\Dto\JobOutput
             normalizationContext:
                 groups: ['job:read']
             denormalizationContext:

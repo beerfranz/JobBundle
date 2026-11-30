@@ -50,8 +50,20 @@ return [
 beerfranz_job:
     # Mode 1: use entity from the bundle
     entity_class: Beerfranz\JobBundle\Entity\Job
-    api_platform: false # expose job
+    api_platform:
+        enabled: false
+        job:
+            state_provider: null   # service id of the StateProvider
+            state_processor: null  # service id of the StateProcessor
 ```
+
+### API Platform (optional)
+
+If `api_platform.enabled: true`, the bundle expose the Job via two DTO :
+- `Beerfranz\JobBundle\Dto\JobOutput` (read)
+- `Beerfranz\JobBundle\Dto\JobInput` (write)
+
+Your custom `state_provider` / `state_processor` must procude/consume this DTO.
 
 ### Define the Job entity
 
