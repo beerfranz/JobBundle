@@ -59,11 +59,12 @@ beerfranz_job:
 
 ### API Platform (optional)
 
-If `api_platform.enabled: true`, the bundle expose the Job via two DTO :
-- `Beerfranz\JobBundle\Dto\JobOutput` (read)
-- `Beerfranz\JobBundle\Dto\JobInput` (write)
+If `api_platform.enabled: true`, the bundle exposes the Job via two DTO:
+- `Beerfranz\JobBundle\Dto\JobOutput` (read) — uses `JobOutputTrait`
+- `Beerfranz\JobBundle\Dto\JobInput` (write) — uses `JobInputTrait`
 
-Your custom `state_provider` / `state_processor` must procude/consume this DTO.
+You can reuse the traits to build your own DTOs.
+Your custom `state_provider` / `state_processor` must produce/consume these DTOs.
 
 ### Define the Job entity
 

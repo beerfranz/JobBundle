@@ -2,9 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Beerfranz\JobBundle\Tests\Unity;
+namespace Beerfranz\JobBundle\Tests\Unit;
 
 use Beerfranz\JobBundle\Entity\Job;
+use Beerfranz\JobBundle\Entity\JobInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
@@ -21,10 +22,11 @@ final class JobTest extends TestCase
 
     public static function provideStatuses(): iterable
     {
-        yield 'pending' => [Job::STATUS_PENDING, false];
-        yield 'running' => [Job::STATUS_RUNNING, false];
-        yield 'succeeded' => [Job::STATUS_SUCCEEDED, true];
-        yield 'failed' => [Job::STATUS_FAILED, true];
-        yield 'canceled' => [Job::STATUS_CANCELED, true];
+        yield 'init' => [JobInterface::STATUS_INIT, false];
+        yield 'pending' => [JobInterface::STATUS_PENDING, false];
+        yield 'running' => [JobInterface::STATUS_RUNNING, false];
+        yield 'succeeded' => [JobInterface::STATUS_SUCCEEDED, true];
+        yield 'failed' => [JobInterface::STATUS_FAILED, true];
+        yield 'canceled' => [JobInterface::STATUS_CANCELED, true];
     }
 }

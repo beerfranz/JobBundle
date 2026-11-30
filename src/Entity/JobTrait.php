@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Beerfranz\JobBundle\Entity;
 
+use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Attribute\Groups;
 
 trait JobTrait
@@ -130,6 +131,10 @@ trait JobTrait
 
     public function isFinished(): bool
     {
-        return in_array($this->status, [self::STATUS_CANCELED, self::STATUS_FAILED, self::STATUS_SUCCEEDED]);
+        return in_array($this->status, [
+            JobInterface::STATUS_CANCELED,
+            JobInterface::STATUS_FAILED,
+            JobInterface::STATUS_SUCCEEDED,
+        ], true);
     }
 }

@@ -19,5 +19,5 @@ interface JobServiceInterface
 
     public function newMessage(JobInterface $job): JobMessageInterface;
 
-    public function sendMessage(JobInterface $job): void;
+    public function sendMessage(JobMessageInterface $message): void;
 }

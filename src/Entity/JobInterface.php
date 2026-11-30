@@ -42,4 +42,12 @@ interface JobInterface
     public function getProgress(): float;
 
     public function isFinished(): bool;
+
+    public function getData(): array;
+
+    public function setData(array $data): self;
+
+    public function getResult(): array;
+
+    public function setResult(array $result): self;
 }
