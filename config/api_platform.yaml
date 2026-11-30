@@ -1,0 +1,10 @@
+api_platform:
+    resources:
+        '%beerfranz_job.entity_class%':
+            operations:
+                ApiPlatform\Metadata\Get: ~
+                ApiPlatform\Metadata\GetCollection: ~
+            normalizationContext:
+                groups: ['job:read']
+            denormalizationContext:
+                groups: ['job:write']
