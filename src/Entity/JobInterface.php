@@ -1,0 +1,39 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Beerfranz\JobBundle\Entity;
+
+interface JobInterface
+{
+
+    public function getIdentifier(): string;
+
+    public function getCreatedAt(): \DateTimeInterface;
+
+    public function getCreatedBy(): string;
+
+    public function getStatus(): string;
+
+    public function getTotalSteps(): int;
+
+    public function getProcessedStep(): int;
+
+    public function getUserMessage(): string;
+
+    public function getAdminMessage(): string;
+
+    public function setStatus(string $status): self;
+
+    public function setProcessedStep(int $stepCounter): self;
+
+    public function incrementProcessedStep(int $step = 1): self;
+
+    public function setUserMessage(string $message): self;
+
+    public function setAdminMessage(string $message): self;
+
+    public function getProgress(): float;
+
+    public function isFinished(): bool;
+}

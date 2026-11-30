@@ -1,0 +1,7 @@
+services:
+    Beerfranz\JobBundle\Service\JobService:
+        arguments:
+            $entityClass: '%beerfranz_job.entity_class%'
+
+    Beerfranz\JobBundle\Service\JobServiceInterface:
+        alias: Beerfranz\JobBundle\Service\JobService
