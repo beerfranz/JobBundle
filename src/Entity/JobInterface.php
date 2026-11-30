@@ -6,6 +6,12 @@ namespace Beerfranz\JobBundle\Entity;
 
 interface JobInterface
 {
+    public const STATUS_INIT = 'init';
+    public const STATUS_PENDING = 'pending';
+    public const STATUS_RUNNING = 'running';
+    public const STATUS_SUCCEEDED = 'succeeded';
+    public const STATUS_FAILED = 'failed';
+    public const STATUS_CANCELED = 'canceled';
 
     public function getIdentifier(): string;
 

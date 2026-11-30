@@ -9,5 +9,5 @@ use Beerfranz\ExecutionContext\Messenger\Message;
 
 class JobMessage extends Message
 {
-	use JobMessageTrait();
+	use JobMessageTrait;
 }

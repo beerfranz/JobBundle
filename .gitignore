@@ -1,1 +1,4 @@
 .aider*
+tests_coverage
+vendor
+.phpunit.result.cache

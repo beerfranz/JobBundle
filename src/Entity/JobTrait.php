@@ -7,12 +7,6 @@ namespace Beerfranz\JobBundle\Entity;
 trait JobTrait
 {
 
-    public const STATUS_PENDING = 'pending';
-    public const STATUS_RUNNING = 'running';
-    public const STATUS_SUCCEEDED = 'succeeded';
-    public const STATUS_FAILED = 'failed';
-    public const STATUS_CANCELED = 'canceled';
-
     #[ORM\Column(type: 'jsonb')]
     private array $data = [];
 

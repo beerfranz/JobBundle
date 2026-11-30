@@ -101,3 +101,9 @@ public function getJobId(): string
 public function setJobId(string $jobIdentifier): JobMessageInterface
 public function getMessageId(): string
 ```
+
+
+## Tests
+
+Folder `./tests/Unit`: unit tests
+Folder `./test/Functional`: functional tests
