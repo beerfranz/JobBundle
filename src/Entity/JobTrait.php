@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Beerfranz\JobBundle\Entity;
 
+use Symfony\Component\Serializer\Attribute\Groups;
+
 trait JobTrait
 {
 
@@ -35,41 +37,49 @@ trait JobTrait
         return $this->result;
     }
 
+    #[Groups(['job:read'])]
     public function getIdentifier(): string
     {
         return (string) $this->id;
     }
 
+    #[Groups(['job:read'])]
     public function getCreatedAt(): \DateTimeInterface
     {
         return $this->createdAt;
     }
 
+    #[Groups(['job:read'])]
     public function getCreatedBy(): string
     {
         return (string) $this->createdBy;
     }
 
+    #[Groups(['job:read'])]
     public function getStatus(): string
     {
         return $this->status;
     }
 
+    #[Groups(['job:read'])]
     public function getTotalSteps(): int
     {
         return $this->totalSteps;
     }
 
+    #[Groups(['job:read'])]
     public function getProcessedStep(): int
     {
         return $this->processedSteps;
     }
 
+    #[Groups(['job:read'])]
     public function getUserMessage(): string
     {
         return (string) $this->userMessage;
     }
 
+    #[Groups(['job:read'])]
     public function getAdminMessage(): string
     {
         return (string) $this->adminMessage;
@@ -110,6 +120,7 @@ trait JobTrait
         return $this;
     }
 
+    #[Groups(['job:read'])]
     public function getProgress(): float
     {
         if ($this->totalSteps === 0)

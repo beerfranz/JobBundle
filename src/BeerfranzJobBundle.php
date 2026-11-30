@@ -26,6 +26,10 @@ final class BeerfranzJobBundle extends AbstractBundle
                             ->info('The fully qualified class name of the job entity.')
                             ->cannotBeEmpty()
                         ->end()
+                        ->booleanNode('api_platform')
+                            ->defaultFalse()
+                            ->info('Enable API Platform integration for the job entity.')
+                        ->end()
                     ->end()
         ;
     }
@@ -38,5 +42,8 @@ final class BeerfranzJobBundle extends AbstractBundle
 
         $container->import('../config/services.yaml');
 
+        if ($config['api_platform'] && $builder->hasExtension('api_platform')) {
+            $container->import('../config/api_platform.yaml');
+        }
     }
 }

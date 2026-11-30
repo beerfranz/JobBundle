@@ -12,7 +12,11 @@
         "beerfranz/execution-context-bundle": ">=0.3"
     },
     "require-dev": {
-        "phpunit/phpunit": "^10.0"
+        "phpunit/phpunit": "^10.0",
+        "api-platform/core": "^3.2 || ^4.0"
+    },
+    "suggest": {
+        "api-platform/core": "To expose the Job entity as an API Platform resource."
     },
     "autoload": {
         "psr-4": {

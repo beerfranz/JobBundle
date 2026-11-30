@@ -50,6 +50,7 @@ return [
 beerfranz_job:
     # Mode 1: use entity from the bundle
     entity_class: Beerfranz\JobBundle\Entity\Job
+    api_platform: false # expose job
 ```
 
 ### Define the Job entity
