@@ -9,38 +9,38 @@ use Symfony\Component\Serializer\Attribute\Groups;
 trait JobOutputTrait
 {
     #[Groups(['job:read'])]
-    public string $identifier;
+    public ?string $identifier = null;
 
     #[Groups(['job:read'])]
-    public \DateTimeInterface $createdAt;
+    public ?\DateTimeInterface $createdAt = null;
 
     #[Groups(['job:read'])]
-    public string $createdBy;
+    public ?string $createdBy = null;
 
     #[Groups(['job:read'])]
-    public string $status;
+    public ?string $status = null;
 
     #[Groups(['job:read'])]
-    public int $totalSteps;
+    public ?int $totalSteps = null;
 
     #[Groups(['job:read'])]
-    public int $processedStep;
+    public ?int $processedSteps = null;
 
     #[Groups(['job:read'])]
-    public string $userMessage;
+    public ?string $userMessage = null;
 
     #[Groups(['job:read'])]
-    public string $adminMessage;
+    public ?string $adminMessage = null;
 
     #[Groups(['job:read'])]
-    public float $progress;
+    public ?float $progress = null;
 
     #[Groups(['job:read'])]
-    public bool $finished;
+    public ?bool $finished = null;
 
     #[Groups(['job:read'])]
-    public array $data;
+    public ?array $data = null;
 
     #[Groups(['job:read'])]
-    public array $result;
+    public ?array $result = null;
 }

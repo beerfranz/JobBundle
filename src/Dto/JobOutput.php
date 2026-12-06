@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace Beerfranz\JobBundle\Dto;
 
-final class JobOutput
+use Beerfranz\JobBundle\Dto\JobOutputTrait;
+
+class JobOutput
 {
     use JobOutputTrait;
 }

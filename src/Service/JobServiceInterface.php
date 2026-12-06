@@ -11,6 +11,7 @@ interface JobServiceInterface
 {
     public function createJob(int $totalSteps): JobInterface;
 
+    public function getJobById(string $id): ?JobInterface;
     public function getJobByMessageId(string $messageId): JobInterface;
 
     public function saveJob(JobInterface $job): void;
@@ -20,4 +21,9 @@ interface JobServiceInterface
     public function newMessage(JobInterface $job): JobMessageInterface;
 
     public function sendMessage(JobMessageInterface $message): void;
+
+    public function startJob(string $jobId): void;
+    public function jobSucceeded(string $jobId, ?array $result = null): void;
+    public function jobFailed(string $jobId, ?array $result = null): void;
+    public function cancelJob(string $jobId, ?array $result = null): void;
 }

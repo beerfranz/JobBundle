@@ -26,9 +26,9 @@ interface JobOutputInterface
 
     public function setTotalSteps(int $totalSteps): self;
 
-    public function getProcessedStep(): int;
+    public function getProcessedSteps(): int;
 
-    public function setProcessedStep(int $processedStep): self;
+    public function setProcessedSteps(int $processedSteps): self;
 
     public function getUserMessage(): string;
 

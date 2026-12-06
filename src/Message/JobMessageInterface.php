@@ -10,5 +10,5 @@ interface JobMessageInterface
 
     public function setJobId(string $jobIdentifier): self;
 
-    public function getMessageId(): string;
+    public function getMessageId(): ?string;
 }

@@ -26,6 +26,26 @@ A job entity is defined by:
 
 - Process jobs: it's up to you to inject the `JobServiceInterface` in your message sender and handler.
 
+## Status workflow
+
+```mermaid
+
+I[init<br>create job entity]
+P[pending<br>job message is sent to messenger bus]
+R[running<br>job message have been handled]
+C[cancled]
+F[failed<br>handler failed]
+S[succeeded<br>handler succeeded]
+
+I --> P
+P --> R
+
+I & P & R --> C
+R --> F
+R --> S
+
+```
+
 ## Installation
 
 Install bundle dependency
@@ -57,6 +77,18 @@ beerfranz_job:
             state_processor: null  # service id of the StateProcessor
 ```
 
+### Messenger
+
+Associate a transport to the message.
+
+```yaml
+# config/packages/messenger.yml
+framework:
+    messenger:
+        transports:
+        routing:
+            'Beerfranz\JobBundle\Message\JobMessage': async
+```
 ### API Platform (optional)
 
 If `api_platform.enabled: true`, the bundle exposes the Job via two DTO:
@@ -83,6 +115,10 @@ public function saveJob(JobInterface $job): void
 public function deleteJob(JobInterface $job): void
 public function newMessage(JobInterface $job): JobMessageInterface
 public function sendMessage(JobMessageInterface $message): void
+public function getJobById(string $id): ?JobInterface
+public function startJob(string $jobId): void;
+public function terminateJob(string $jobId, ?array $result = null): void;
+public function cancelJob(string $jobId, ?array $result = null): void;
 ```
 
 JobInterface:

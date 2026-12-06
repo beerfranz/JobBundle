@@ -6,7 +6,7 @@ namespace Beerfranz\JobBundle\Repository;
 
 use Beerfranz\JobBundle\Entity\Job;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
-use Doctrine\DBAL\Query\QueryBuilder;
+use Doctrine\ORM\QueryBuilder;
 use Doctrine\ORM\Tools\Pagination\Paginator;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -20,7 +20,7 @@ class JobRepository extends ServiceEntityRepository
         parent::__construct($registry, Job::class);
     }
 
-    public function getQueryBuilder(array $criteria = [], array $orderBy = [], $limit = null, $offset = null): QueryBuilder
+    public function getQueryBuilder(array $criteria = [], array $orderBy = [], ?int $limit = null, ?int $offset = null): QueryBuilder
     {
     	$q = $this->createQueryBuilder('j')
             ->setMaxResults($limit)
@@ -53,7 +53,7 @@ class JobRepository extends ServiceEntityRepository
         return $q;
     }
 
-    public function getCollection(array $criteria = [], array $orderBy = [], $limit = null, $offset = null): Paginator
+    public function getCollection(array $criteria = [], array $orderBy = [], int $limit = 20, int $offset = 0): Paginator
     {
         $q = $this->getQueryBuilder($criteria, $orderBy, $limit, $offset);
 

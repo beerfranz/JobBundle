@@ -16,38 +16,40 @@ interface JobInterface
     public function getIdentifier(): string;
 
     public function getCreatedAt(): \DateTimeInterface;
-
     public function getCreatedBy(): string;
+    public function setCreatedBy(string $createdBy): self;
+
+    public function getUpdatedAt(): \DateTimeInterface;
+    public function getUpdatedBy(): string;
+    public function setUpdatedBy(string $updatedBy): self;
+
+    public function getCanceledAt(): \DateTimeInterface;
+    public function getCanceledBy(): string;
+    public function setCanceledBy(string $canceledBy): self;
+
+    public function getFailedAt(): \DateTimeInterface;
+    public function getFailedBy(): string;
+    public function setFailedBy(string $failedBy): self;
 
     public function getStatus(): string;
-
-    public function getTotalSteps(): int;
-
-    public function getProcessedStep(): int;
-
-    public function getUserMessage(): string;
-
-    public function getAdminMessage(): string;
-
     public function setStatus(string $status): self;
-
-    public function setProcessedStep(int $stepCounter): self;
-
-    public function incrementProcessedStep(int $step = 1): self;
-
-    public function setUserMessage(string $message): self;
-
-    public function setAdminMessage(string $message): self;
+    
+    public function getTotalSteps(): int;
+    public function getProcessedSteps(): int;
+    public function setProcessedSteps(int $stepCounter): self;
+    public function incrementProcessedSteps(int $step = 1): self;
 
     public function getProgress(): float;
-
     public function isFinished(): bool;
 
-    public function getData(): array;
+    // public function getCallback(): array;
+    // public function setCallback(array $result): self;
 
+    public function getData(): ?array;
     public function setData(array $data): self;
 
-    public function getResult(): array;
-
+    public function getResult(): ?array;
     public function setResult(array $result): self;
+
+
 }
