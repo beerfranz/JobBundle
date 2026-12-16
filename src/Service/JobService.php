@@ -160,7 +160,7 @@ class JobService implements JobServiceInterface
         $out->createdBy = $job->getCreatedBy();
         $out->status = $job->getStatus();
         $out->totalSteps = $job->getTotalSteps();
-        $out->processedStep = $job->getProcessedSteps();
+        $out->processedSteps = $job->getProcessedSteps();
         $out->progress = $job->getProgress();
         $out->finished = $job->isFinished();
         $out->data = $job->getData();
