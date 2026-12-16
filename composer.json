@@ -1,6 +1,5 @@
 {
     "name": "beerfranz/job-bundle",
-    "version": "0.1",
     "description": "Manage large processes by saving their state in a job entity.",
     "type": "symfony-bundle",
     "license": "MIT",
