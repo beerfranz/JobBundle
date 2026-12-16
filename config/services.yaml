@@ -1,0 +1,15 @@
+services:
+    Beerfranz\JobBundle\Service\JobService:
+        arguments:
+            $entityClass: '%beerfranz_job.entity_class%'
+            $entityManager: '@doctrine.orm.entity_manager'
+            $executionContext: '@beerfranz_execution_context.execution_context'
+            $bus: '@messenger.default_bus'
+            $logger: '@logger'
+
+    Beerfranz\JobBundle\Repository\JobRepository:
+        arguments:
+            $registry: '@doctrine'
+
+    Beerfranz\JobBundle\Service\JobServiceInterface:
+        alias: Beerfranz\JobBundle\Service\JobService
